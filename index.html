@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuizMaster | Perguntas e respostas</title>
+  <meta name="description" content="Quiz com cronômetro, pontuação e resultado final para estudos e treinamentos.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="palco">
+    <!-- ===== INÍCIO ===== -->
+    <section class="tela ativa" id="tela-inicio">
+      <div class="logo" aria-hidden="true"><span>?</span></div>
+      <h1>QuizMaster</h1>
+      <p class="sub">Teste seus conhecimentos contra o relógio.</p>
+
+      <form id="form-inicio" class="config">
+        <label class="campo">Seu nome
+          <input id="nome" type="text" maxlength="20" placeholder="Como quer aparecer no ranking?" required>
+        </label>
+        <fieldset>
+          <legend>Tema</legend>
+          <div class="temas" id="temas"></div>
+        </fieldset>
+        <div class="duas">
+          <fieldset>
+            <legend>Perguntas</legend>
+            <div class="pilulas">
+              <label><input type="radio" name="qtd" value="5"><span>5</span></label>
+              <label><input type="radio" name="qtd" value="10" checked><span>10</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Tempo por pergunta</legend>
+            <div class="pilulas">
+              <label><input type="radio" name="tempo" value="15"><span>15s</span></label>
+              <label><input type="radio" name="tempo" value="20" checked><span>20s</span></label>
+              <label><input type="radio" name="tempo" value="30"><span>30s</span></label>
+            </div>
+          </fieldset>
+        </div>
+        <button class="btn btn--grande" type="submit">Começar</button>
+      </form>
+
+      <div class="ranking">
+        <h2>Melhores pontuações</h2>
+        <ol id="ranking"></ol>
+      </div>
+    </section>
+
+    <!-- ===== PERGUNTA ===== -->
+    <section class="tela" id="tela-pergunta" hidden>
+      <header class="hud">
+        <span class="contagem" id="contagem">1/10</span>
+        <div class="relogio" aria-live="off">
+          <svg viewBox="0 0 60 60" aria-hidden="true"><circle class="trilho" cx="30" cy="30" r="26"/><circle class="tempo" id="arco" cx="30" cy="30" r="26"/></svg>
+          <span id="segundos">20</span>
+        </div>
+        <span class="pontos"><b id="pontos">0</b> pts</span>
+      </header>
+      <div class="barra"><i id="barra"></i></div>
+      <p class="tema-atual" id="tema-atual"></p>
+      <h2 class="pergunta" id="pergunta"></h2>
+      <div class="opcoes" id="opcoes"></div>
+      <p class="feedback" id="feedback" aria-live="assertive"></p>
+      <button class="btn" id="proxima" hidden>Próxima</button>
+    </section>
+
+    <!-- ===== RESULTADO ===== -->
+    <section class="tela" id="tela-resultado" hidden>
+      <p class="sub" id="res-frase"></p>
+      <div class="placar">
+        <strong id="res-pontos">0</strong>
+        <span>pontos</span>
+      </div>
+      <div class="numeros">
+        <div><b id="res-acertos">0/10</b><span>acertos</span></div>
+        <div><b id="res-pct">0%</b><span>aproveitamento</span></div>
+        <div><b id="res-tempo">0s</b><span>tempo médio</span></div>
+      </div>
+      <div class="acoes">
+        <button class="btn" id="jogar-de-novo">Jogar de novo</button>
+        <button class="btn btn--vazado" id="voltar">Trocar tema</button>
+      </div>
+      <details class="revisao" open>
+        <summary>Revisar respostas</summary>
+        <ol id="revisao"></ol>
+      </details>
+    </section>
+  </main>
+
+  <script src="js/perguntas.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
